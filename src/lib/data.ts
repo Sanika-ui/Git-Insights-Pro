@@ -20,7 +20,6 @@ const MOCK_USER: GitHubUser = {
   following: 56,
   created_at: subYears(new Date(), 2).toISOString(),
   accountAge: formatDistanceToNow(subYears(new Date(), 2)),
-  totalForks: 128,
 };
 
 function generateMockContributions() {
@@ -104,8 +103,6 @@ export async function getUserContributions(username: string): Promise<Contributi
 
 export async function getUserRepos(username: string): Promise<Repo[]> {
   console.log(`Fetching mock repos for user: ${username}`);
-  const totalForks = MOCK_REPOS.reduce((acc, repo) => acc + repo.forks_count, 0);
-  MOCK_USER.totalForks = totalForks;
   return new Promise(resolve => setTimeout(() => resolve(MOCK_REPOS), 500));
 }
 

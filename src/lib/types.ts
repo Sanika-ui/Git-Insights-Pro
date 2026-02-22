@@ -18,7 +18,6 @@ export interface GitHubUser {
   created_at: string;
   // Custom fields
   accountAge: string;
-  totalForks: number;
 }
 
 export interface ContributionDay {

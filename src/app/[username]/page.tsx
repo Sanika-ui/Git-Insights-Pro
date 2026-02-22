@@ -45,7 +45,11 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
   const repoData = await getUserRepos(username);
   const aiData = await getAiRelatedData(username);
 
-  const totalStars = repoData.reduce((acc, repo) => acc + repo.stars, 0);
+  const totalStars = repoData.reduce(
+    (acc, repo) => acc + repo.stargazers_count,
+    0
+  );
+  const totalForks = repoData.reduce((acc, repo) => acc + repo.forks_count, 0);
 
   return (
     <div className="container py-8">
@@ -58,7 +62,7 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
         <StatCard title="Total Stars" value={totalStars} icon={Star} />
         <StatCard
           title="Total Forks"
-          value={userData.totalForks}
+          value={totalForks}
           icon={GitFork}
         />
         <StatCard
