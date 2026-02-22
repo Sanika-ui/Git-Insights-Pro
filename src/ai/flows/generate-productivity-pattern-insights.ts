@@ -26,8 +26,8 @@ export type GenerateProductivityPatternInsightsOutput = z.infer<typeof GenerateP
 
 // Internal schema for processed data passed to the prompt
 const ProductivityPatternAnalysisInputSchema = z.object({
-  commitCountsByDayOfWeek: z.record(z.string(), z.number()).describe('An object mapping day of the week (e.g., "Monday") to the total number of commits.'),
-  commitCountsByHourOfDay: z.record(z.string(), z.number()).describe('An object mapping hour of the day (0-23) to the total number of commits.'),
+  commitCountsByDayOfWeek: z.string().describe('A JSON string of an object mapping day of the week (e.g., "Monday") to the total number of commits.'),
+  commitCountsByHourOfDay: z.string().describe('A JSON string of an object mapping hour of the day (0-23) to the total number of commits.'),
   totalWeekdayCommits: z.number().describe('The total number of commits made on weekdays.'),
   totalWeekendCommits: z.number().describe('The total number of commits made on weekends.'),
   totalCommits: z.number().describe('The total number of commits across all days.'),
@@ -40,7 +40,7 @@ const productivityPatternInsightsPrompt = ai.definePrompt({
   name: 'productivityPatternInsightsPrompt',
   input: { schema: ProductivityPatternAnalysisInputSchema },
   output: { schema: GenerateProductivityPatternInsightsOutputSchema },
-  prompt: `You are an AI assistant specialized in analyzing developer productivity patterns.\n  \n  Based on the following commit activity data, generate a natural language summary of the developer's productivity patterns.\n  \n  Commit activity breakdown:\n  - Commits by Day of Week: {{{JSON.stringify commitCountsByDayOfWeek}}}\n  - Commits by Hour of Day: {{{JSON.stringify commitCountsByHourOfDay}}}\n  - Total Weekday Commits: {{{totalWeekdayCommits}}}\n  - Total Weekend Commits: {{{totalWeekendCommits}}}\n  - Total Commits Overall: {{{totalCommits}}}\n\n  If there are no commits, state that no patterns can be determined due to lack of activity.\n\n  Otherwise, analyze this data to identify:\n  1. The most active day(s) of the week. Consider if multiple days have very similar high activity.\n  2. The most active hour range(s) during the day. Identify continuous blocks of high activity.\n  3. Any significant bias towards weekdays or weekends. Quantify this bias if possible (e.g., "significantly more active on weekdays").\n  \n  Provide your analysis as a structured JSON object. The "overallInsight" field should be a comprehensive, natural language summary of these patterns, suitable for a developer to understand and reflect on their work habits. Be insightful and slightly encouraging.\n  `
+  prompt: `You are an AI assistant specialized in analyzing developer productivity patterns.\n  \n  Based on the following commit activity data, generate a natural language summary of the developer's productivity patterns.\n  \n  Commit activity breakdown:\n  - Commits by Day of Week: {{{commitCountsByDayOfWeek}}}\n  - Commits by Hour of Day: {{{commitCountsByHourOfDay}}}\n  - Total Weekday Commits: {{{totalWeekdayCommits}}}\n  - Total Weekend Commits: {{{totalWeekendCommits}}}\n  - Total Commits Overall: {{{totalCommits}}}\n\n  If there are no commits, state that no patterns can be determined due to lack of activity.\n\n  Otherwise, analyze this data to identify:\n  1. The most active day(s) of the week. Consider if multiple days have very similar high activity.\n  2. The most active hour range(s) during the day. Identify continuous blocks of high activity.\n  3. Any significant bias towards weekdays or weekends. Quantify this bias if possible (e.g., "significantly more active on weekdays").\n  \n  Provide your analysis as a structured JSON object. The "overallInsight" field should be a comprehensive, natural language summary of these patterns, suitable for a developer to understand and reflect on their work habits. Be insightful and slightly encouraging.\n  `
 });
 
 export async function generateProductivityPatternInsights(
@@ -85,8 +85,8 @@ const generateProductivityPatternInsightsFlow = ai.defineFlow(
     }
 
     const promptInput = {
-      commitCountsByDayOfWeek,
-      commitCountsByHourOfDay,
+      commitCountsByDayOfWeek: JSON.stringify(commitCountsByDayOfWeek),
+      commitCountsByHourOfDay: JSON.stringify(commitCountsByHourOfDay),
       totalWeekdayCommits,
       totalWeekendCommits,
       totalCommits,
