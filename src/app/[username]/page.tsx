@@ -7,8 +7,6 @@ import {
   CalendarDays,
   TrendingUp,
   Zap,
-  BrainCircuit,
-  Clock,
   Flame,
 } from 'lucide-react';
 import {
@@ -94,12 +92,9 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
         <MomentumCard icon={TrendingUp} />
         <BurnoutCard icon={Flame} />
 
-        <FocusRatioCard icon={BrainCircuit} dataForAi={aiData.focusRatio} />
+        <FocusRatioCard dataForAi={aiData.focusRatio} />
 
-        <ProductivityPatternsCard
-          icon={Clock}
-          dataForAi={aiData.productivity}
-        />
+        <ProductivityPatternsCard dataForAi={aiData.productivity} />
       </div>
     </div>
   );

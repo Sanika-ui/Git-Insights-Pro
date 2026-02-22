@@ -7,11 +7,10 @@ import { Badge } from '@/components/ui/badge';
 import { AiCardWrapper } from './ai-card-wrapper';
 
 interface FocusRatioCardProps {
-  icon: typeof BrainCircuit;
   dataForAi: InterpretFocusRatioInput;
 }
 
-export function FocusRatioCard({ icon, dataForAi }: FocusRatioCardProps) {
+export function FocusRatioCard({ dataForAi }: FocusRatioCardProps) {
   const [insight, setInsight] = useState<InterpretFocusRatioOutput | null>(
     null
   );
@@ -52,7 +51,7 @@ export function FocusRatioCard({ icon, dataForAi }: FocusRatioCardProps) {
     <AiCardWrapper
       title="Focus Ratio"
       description="Analyzes if work is concentrated or scattered across repositories."
-      icon={icon}
+      icon={BrainCircuit}
       isLoading={isLoading}
     >
       {error && <p className="text-sm text-destructive">{error}</p>}

@@ -6,12 +6,10 @@ import type { GenerateProductivityPatternInsightsInput, GenerateProductivityPatt
 import { AiCardWrapper } from './ai-card-wrapper';
 
 interface ProductivityPatternsCardProps {
-  icon: typeof Clock;
   dataForAi: GenerateProductivityPatternInsightsInput;
 }
 
 export function ProductivityPatternsCard({
-  icon,
   dataForAi,
 }: ProductivityPatternsCardProps) {
   const [insight, setInsight] =
@@ -40,7 +38,7 @@ export function ProductivityPatternsCard({
     <AiCardWrapper
       title="Productivity Patterns"
       description="Identifies your most productive days and times based on commit history."
-      icon={icon}
+      icon={Clock}
       isLoading={isLoading}
     >
       {error && <p className="text-sm text-destructive">{error}</p>}
